@@ -69,8 +69,8 @@ nav a:hover{background:var(--soft)}
 .pic{position:relative;padding:clamp(18px,3vw,40px)}
 .pic img{position:relative;z-index:1;border-radius:26px;aspect-ratio:4/5;object-fit:cover;width:100%}
 .orbit{position:absolute;left:-9%;top:-5%;width:118%;height:110%;z-index:0;pointer-events:none;overflow:visible}
-.badge{position:absolute;z-index:3;right:-2%;bottom:12%;width:clamp(110px,12vw,150px);aspect-ratio:1}
-.cap{position:absolute;z-index:3;left:clamp(30px,4vw,56px);bottom:clamp(30px,4vw,56px);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.badge{position:absolute;z-index:3;left:calc(clamp(18px,3vw,40px) - clamp(64px,7vw,96px));top:50%;translate:0 -50%;width:clamp(150px,14vw,196px);aspect-ratio:1;filter:drop-shadow(0 10px 24px rgba(47,61,67,.18))}
+.cap{position:absolute;z-index:3;right:clamp(30px,4vw,56px);bottom:clamp(30px,4vw,56px);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
 /* scroll animations, only when JS runs and motion is allowed */
 .draw ellipse{fill:none;stroke:#fff;stroke-width:34}
 .js .draw ellipse{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.6,.05,.2,1)}
@@ -152,6 +152,7 @@ footer{background:var(--deep);color:var(--brand);padding:clamp(56px,7vw,96px) ma
 @media(max-width:860px){
 .hero,.two,.contact,.voucher,.about{grid-template-columns:minmax(0,1fr)}
 .pic{max-width:520px}
+.badge{left:4px;top:auto;bottom:-6px;translate:none;width:132px}
 .nums{grid-template-columns:minmax(0,1fr)}
 .num,.num:first-child{border-left:0;border-top:1.5px solid var(--brand);padding:16px 0}
 .num:first-child{border-top:0}
@@ -216,10 +217,19 @@ body{font-size:16px}
 </svg>
 <img src="img/petry-hero.webp" alt="Petra a Petra za pultem optiky v Dlouhé ulici" width="594" height="742">
 <span class="cap">Petra a Petra</span>
-<svg class="badge" viewBox="0 0 150 150" role="img" aria-label="25 let">
-<circle cx="75" cy="75" r="72" fill="#fff"/><circle cx="75" cy="75" r="72" fill="none" stroke="#B3BFC2" stroke-width="3"/><circle cx="75" cy="75" r="62" fill="#B3BFC2"/>
-<text x="75" y="80" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="50" fill="#fff">25</text>
-<text x="75" y="106" text-anchor="middle" font-family="Poppins,Arial" font-weight="700" font-size="16" fill="#fff">LET</text>
+<svg class="badge" viewBox="0 0 200 200" role="img" aria-label="25 let zkušeností, optika od roku 2001">
+<defs><path id="arcTop" d="M22 100a78 78 0 0 1 156 0"/><path id="arcBot" d="M13 100a87 87 0 0 0 174 0"/></defs>
+<circle cx="100" cy="100" r="98" fill="#fff"/>
+<circle cx="100" cy="100" r="96" fill="none" stroke="#B3BFC2" stroke-width="3"/>
+<circle cx="100" cy="100" r="60" fill="#B3BFC2"/>
+<circle cx="100" cy="100" r="66" fill="none" stroke="#B3BFC2" stroke-width="1.5"/>
+<g font-family="Poppins,Arial" font-weight="700" font-size="15" letter-spacing="2.5" fill="#5A6B71" text-anchor="middle">
+<text><textPath href="#arcTop" startOffset="50%">ZKUŠENOSTÍ</textPath></text>
+<text><textPath href="#arcBot" startOffset="50%">OD ROKU 2001</textPath></text>
+</g>
+<circle cx="24" cy="100" r="3" fill="#B3BFC2"/><circle cx="176" cy="100" r="3" fill="#B3BFC2"/>
+<text x="100" y="109" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="52" letter-spacing="-1" fill="#fff">25</text>
+<text x="100" y="132" text-anchor="middle" font-family="Poppins,Arial" font-weight="700" font-size="15" letter-spacing="2" fill="#fff">LET</text>
 </svg>
 </div>
 </div>
