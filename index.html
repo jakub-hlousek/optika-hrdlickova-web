@@ -130,20 +130,27 @@ main{position:relative;z-index:5;margin-top:-100svh;background:#fff;border-radiu
 .js .seen .hatch line{stroke-dashoffset:0}
 .js .seen .hatch line:nth-child(2){transition-delay:.08s}.js .seen .hatch line:nth-child(3){transition-delay:.16s}.js .seen .hatch line:nth-child(4){transition-delay:.24s}.js .seen .hatch line:nth-child(5){transition-delay:.32s}
 @media(prefers-reduced-motion:reduce){.js .hatch line{stroke-dashoffset:0;transition:none}}
-/* the photo is a link to O nás: hover turns it to water you can stir with the mouse */
-.photo{position:relative;z-index:1;display:block;border-radius:26px;text-decoration:none}
+/* the photo is a link to O nás: it tilts a little towards the mouse, a glint passes over it */
+.pic{perspective:1100px}
+.photo{position:relative;z-index:1;display:block;border-radius:26px;text-decoration:none;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .4s;will-change:transform}
+.photo.tilting{transition:transform .12s linear,box-shadow .4s}
+.photo:hover{box-shadow:0 30px 60px -30px rgba(47,61,67,.55)}
 .photo img{position:relative;z-index:1}
 .photo .hatch{position:absolute;right:-64px;top:-46px;width:140px;height:auto}
 .photo .hatch.out{z-index:0}
 .cut{position:absolute;inset:0;z-index:3;border-radius:26px;overflow:hidden;pointer-events:none}
 .cut .hatch line{stroke:#fff;stroke-width:2.6}
-.water{position:absolute;inset:0;z-index:2;width:100%;height:100%;border-radius:26px;opacity:0;transition:opacity .45s;filter:blur(1.2px) saturate(.85) brightness(1.04)}
-.ask{position:absolute;z-index:4;left:50%;top:50%;translate:-50% -40%;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--deep);color:#fff;font:600 17px/1.2 var(--f);white-space:nowrap;opacity:0;transition:opacity .35s,translate .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
-.ask svg{width:20px;height:20px}
-.photo:hover .water,.photo:focus-visible .water{opacity:1}
-.photo:hover .ask,.photo:focus-visible .ask{opacity:1;translate:-50% -50%}
+.sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.42) 47%,rgba(255,255,255,.12) 52%,transparent 62%) 150% 0/260% 100% no-repeat}
+.photo:hover .sheen{background-position:-50% 0;transition:background-position 1.1s cubic-bezier(.4,0,.2,1)}
+.ask{position:absolute;z-index:4;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:var(--deep);color:#fff;font:600 16px/1.2 var(--f);white-space:nowrap;opacity:0;translate:0 14px;transition:opacity .3s,translate .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.ask svg{width:20px;height:20px;transition:translate .3s}
+.photo:hover .ask,.photo:focus-visible .ask{opacity:1;translate:0 0}
+.photo:hover .ask svg{translate:4px 0}
+.pic:has(.photo:hover) .cap,.pic:has(.photo:focus-visible) .cap{opacity:0}
+.cap{transition:opacity .25s}
 .photo:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
-@media (hover:none){.water{display:none}}
+@media (hover:none){.ask{opacity:1;translate:0 0}.cap{display:none}}
+@media(prefers-reduced-motion:reduce){.photo,.photo.tilting{transform:none;transition:none}.sheen{display:none}.ask{transition:none}}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .pic{position:relative;padding:clamp(18px,3vw,40px)}
 .pic img{position:relative;z-index:1;border-radius:26px;display:block;aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -356,8 +363,7 @@ body{font-size:16px}
 <a class="photo" href="#o-nas" aria-label="Petra Hrdličková a Petra Plzáková. Chcete nás poznat blíž? Přejít na O nás">
 <svg class="hatch out" viewBox="0 0 140 100" aria-hidden="true"><line pathLength="1" x1="6" y1="96" x2="78" y2="4"/><line pathLength="1" x1="24" y1="96" x2="96" y2="4"/><line pathLength="1" x1="42" y1="96" x2="114" y2="4"/><line pathLength="1" x1="62" y1="90" x2="128" y2="6"/><line pathLength="1" x1="84" y1="78" x2="134" y2="14"/></svg>
 <img src="img/petry-hero.webp" alt="" width="594" height="742">
-<canvas class="water" aria-hidden="true"></canvas>
-<span class="cut" aria-hidden="true"><svg class="hatch in" viewBox="0 0 140 100"><line pathLength="1" x1="6" y1="96" x2="78" y2="4"/><line pathLength="1" x1="24" y1="96" x2="96" y2="4"/><line pathLength="1" x1="42" y1="96" x2="114" y2="4"/><line pathLength="1" x1="62" y1="90" x2="128" y2="6"/><line pathLength="1" x1="84" y1="78" x2="134" y2="14"/></svg></span>
+<span class="cut" aria-hidden="true"><span class="sheen"></span><svg class="hatch in" viewBox="0 0 140 100"><line pathLength="1" x1="6" y1="96" x2="78" y2="4"/><line pathLength="1" x1="24" y1="96" x2="96" y2="4"/><line pathLength="1" x1="42" y1="96" x2="114" y2="4"/><line pathLength="1" x1="62" y1="90" x2="128" y2="6"/><line pathLength="1" x1="84" y1="78" x2="134" y2="14"/></svg></span>
 <span class="ask" aria-hidden="true">Chcete nás poznat blíž?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </a>
 <span class="cap">Petra a Petra</span>
@@ -640,56 +646,16 @@ const mark=id=>{
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.id);}),{rootMargin:'-45% 0px -50% 0px'});
 ['top','mereni','bryle','instagram','cocky','o-nas','kontakt'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el);});
 
-/* water: a small ripple simulation over the photo while the mouse is on it */
-const ph=document.querySelector('.photo'),cv=ph.querySelector('.water'),im=ph.querySelector('img');
+/* photo tilt: a few degrees towards the mouse, eased back on leave */
+const ph=document.querySelector('.photo');
 if(!still&&matchMedia('(hover:hover)').matches){
-  const ctx=cv.getContext('2d');
-  let W=0,H=0,src=null,out=null,a=null,b=null,on=false,wr=0,energy=0;
-  const setup=()=>{
-    const r=ph.getBoundingClientRect();
-    W=Math.max(120,Math.round(r.width/2));H=Math.round(W*r.height/r.width);
-    cv.width=W;cv.height=H;
-    const off=document.createElement('canvas');off.width=W;off.height=H;
-    const o=off.getContext('2d');
-    const ir=im.naturalWidth/im.naturalHeight,cr=W/H;let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;
-    if(ir>cr){sw=sh*cr;sx=(im.naturalWidth-sw)/2;}else{sh=sw/cr;sy=(im.naturalHeight-sh)/2;}
-    o.drawImage(im,sx,sy,sw,sh,0,0,W,H);
-    try{src=o.getImageData(0,0,W,H).data;}catch(e){src=null;return;}
-    out=ctx.createImageData(W,H);a=new Int16Array(W*H);b=new Int16Array(W*H);
-  };
-  const drop=(x,y,r,s)=>{
-    for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){
-      const X=x+i,Y=y+j;if(X<1||Y<1||X>=W-1||Y>=H-1||i*i+j*j>r*r)continue;a[Y*W+X]=Math.max(-3000,Math.min(3000,a[Y*W+X]+s*(1-(i*i+j*j)/(r*r+1))));}
-    energy=60;
-  };
-  const step=()=>{
-    wr=0;
-    for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
-      const i=y*W+x;let v=((a[i-1]+a[i+1]+a[i-W]+a[i+W])>>1)-b[i];v-=v>>5;b[i]=v;
-    }
-    const t=a;a=b;b=t;
-    const d=out.data;
-    for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
-      const i=y*W+x,dx=(a[i-1]-a[i+1])>>3,dy=(a[i-W]-a[i+W])>>3;
-      let sx=x+dx,sy=y+dy;if(sx<0)sx=0;else if(sx>=W)sx=W-1;if(sy<0)sy=0;else if(sy>=H)sy=H-1;
-      const s4=(sy*W+sx)*4,o4=i*4,sh=dx;
-      d[o4]=src[s4]+sh;d[o4+1]=src[s4+1]+sh;d[o4+2]=src[s4+2]+sh;d[o4+3]=255;
-    }
-    ctx.putImageData(out,0,0);
-    energy--;
-    if(on||energy>0)wr=requestAnimationFrame(step);
-  };
-  const run=()=>{if(!wr)wr=requestAnimationFrame(step);};
-  const pos=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*W),Math.round((e.clientY-r.top)/r.height*H)];};
-  ph.addEventListener('pointerenter',e=>{
-    if(!src)setup();if(!src)return;
-    on=true;const[x,y]=pos(e);drop(x,y,7,420);
-    for(let k=0;k<4;k++)drop(10+Math.random()*(W-20)|0,10+Math.random()*(H-20)|0,6,220);
-    run();
+  ph.addEventListener('pointermove',e=>{
+    const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    ph.classList.add('tilting');
+    ph.style.setProperty('--ry',(x*7).toFixed(2)+'deg');
+    ph.style.setProperty('--rx',(-y*6).toFixed(2)+'deg');
   });
-  ph.addEventListener('pointermove',e=>{if(!src||!on)return;const[x,y]=pos(e);drop(x,y,5,200);run();});
-  ph.addEventListener('pointerleave',()=>{on=false;});
-  addEventListener('resize',()=>{src=null;});
+  ph.addEventListener('pointerleave',()=>{ph.classList.remove('tilting');ph.style.setProperty('--rx','0deg');ph.style.setProperty('--ry','0deg');});
 }
 
 /* phone menu */
