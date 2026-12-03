@@ -102,7 +102,8 @@ nav.pill a.on{color:#fff}
 .menu .btn{align-self:flex-start;background:var(--brand);color:var(--deep);border-color:var(--brand)}
 /* intro: logo alone on the brand colour */
 .intro{position:relative;height:200svh;background:var(--brand)}
-main{position:relative;z-index:5;margin-top:-100svh;background:#fff;border-radius:36px 36px 0 0;box-shadow:0 -24px 60px -34px rgba(47,61,67,.5)}
+main{position:relative;z-index:5;margin-top:-100svh;background:#fff;border-radius:36px 36px 0 0}
+main::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:140px;border-radius:36px 36px 0 0;box-shadow:0 -22px 50px -30px rgba(47,61,67,.5);pointer-events:none}
 .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--brand)}
 .stage{position:relative;display:grid;justify-items:center;gap:22px;width:min(78vw,640px);will-change:transform,opacity}
 .stage img{width:100%;height:auto}
@@ -275,6 +276,7 @@ footer{background:var(--deep);color:var(--brand);padding:clamp(56px,7vw,96px) ma
 .foot img{height:52px;width:auto}
 .callbar{display:none}
 @media(max-width:1100px){nav.pill,.bar .status{display:none}.menubtn{display:inline-flex}}
+@media (pointer:coarse){.bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.stage,.halo{will-change:auto}}
 @media(max-width:600px){.bar{padding-left:16px}.bar .btn{display:none}}
 @media(max-width:860px){
 .hero,.two,.contact,.voucher,.about{grid-template-columns:minmax(0,1fr)}
@@ -632,11 +634,12 @@ new IntersectionObserver(es=>{onMq=es[0].isIntersecting;if(onMq)loop();}).observ
 if(still)tr.style.flexWrap='wrap';
 
 /* intro: the logo leaves as you scroll, then the header slides in */
+const touch=matchMedia('(pointer:coarse)').matches;
 const intro=document.getElementById('intro'),stage=document.getElementById('stage'),halo=intro.querySelector('.halo'),cue=intro.querySelector('.cue'),hd=document.getElementById('hd');
 const onScroll=()=>{
   const span=Math.max(1,innerHeight);
   const p=Math.min(1,Math.max(0,scrollY/span));
-  if(!still){
+  if(!still&&!touch){
     const e=p*p*(3-2*p);
     stage.style.transform='translate3d(0,'+(-e*14).toFixed(2)+'vh,0) scale('+(1-e*.28).toFixed(3)+')';
     stage.style.opacity=(1-e*.55).toFixed(3);
@@ -648,7 +651,8 @@ const onScroll=()=>{
   const d=scrollY-last;last=scrollY;
   if(d){dir=d>0?1:-1;vel=Math.min(40,Math.abs(d));}
 };
-addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+let queued=false;
+addEventListener('scroll',()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;onScroll();});},{passive:true});
 addEventListener('resize',onScroll);onScroll();
 
 /* navigation: moving pill under the section you are in */
