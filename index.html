@@ -159,7 +159,7 @@ main::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height
 .pic:has(.photo:hover) .cap,.pic:has(.photo:focus-visible) .cap{opacity:0}
 .cap{transition:opacity .25s}
 .photo:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
-@media (hover:none){.ask{opacity:1;translate:0 0}.cap{display:none}}
+@media (hover:none){.ask{opacity:1;translate:0 0;left:12px;top:12px;bottom:auto;padding:9px 14px;font-size:14px;gap:8px}.ask svg{width:16px;height:16px}.cap{display:none}}
 @media(prefers-reduced-motion:reduce){.photo,.photo.tilting{transform:none;transition:none}.sheen{display:none}.ask{transition:none}}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .pic{position:relative;padding:clamp(18px,3vw,40px)}
@@ -276,7 +276,7 @@ footer{background:var(--deep);color:var(--brand);padding:clamp(56px,7vw,96px) ma
 .foot img{height:52px;width:auto}
 .callbar{display:none}
 @media(max-width:1100px){nav.pill,.bar .status{display:none}.menubtn{display:inline-flex}}
-@media (pointer:coarse){.bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.stage,.halo{will-change:auto}}
+@media (pointer:coarse){header{background:linear-gradient(#fff 70%,rgba(255,255,255,0));padding-bottom:10px}.bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.stage,.halo{will-change:auto}}
 @media(max-width:600px){.bar{padding-left:16px}.bar .btn{display:none}}
 @media(max-width:860px){
 .hero,.two,.contact,.voucher,.about{grid-template-columns:minmax(0,1fr)}
