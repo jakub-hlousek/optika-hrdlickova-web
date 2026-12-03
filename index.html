@@ -71,14 +71,17 @@ nav a:hover{background:var(--soft)}
 .orbit{position:absolute;left:-9%;top:-5%;width:118%;height:110%;z-index:0;pointer-events:none;overflow:visible}
 .badge{position:absolute;z-index:3;right:-2%;bottom:12%;width:clamp(110px,12vw,150px);aspect-ratio:1}
 .cap{position:absolute;z-index:3;left:clamp(30px,4vw,56px);bottom:clamp(30px,4vw,56px);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
-@media(prefers-reduced-motion:no-preference){
-.orbit path{transform-origin:50% 50%;animation:swing 1.8s cubic-bezier(.2,.7,.2,1) both}
-@keyframes swing{from{opacity:0;transform:rotate(-24deg) scale(.92)}to{opacity:1;transform:none}}
-}
+/* scroll animations, only when JS runs and motion is allowed */
+.draw ellipse{fill:none;stroke:#fff;stroke-width:34}
+.js .draw ellipse{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.6,.05,.2,1)}
+.js .seen .draw ellipse{stroke-dashoffset:0}
+.feed li{will-change:transform}
+@media(prefers-reduced-motion:reduce){.js .draw ellipse{stroke-dashoffset:0;transition:none}.feed li{will-change:auto}}
 /* marquee */
 .marquee{overflow:hidden;border-block:1.5px solid var(--brand);padding-block:14px;background:#fff}
 .track{display:flex;width:max-content;gap:0;animation:run 42s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
+.js .track{animation:none}
 .track span{display:flex;align-items:center;gap:28px;padding-right:28px;font:800 clamp(28px,4vw,52px)/1.1 var(--f);text-transform:uppercase;color:var(--brand);white-space:nowrap}
 .track svg{width:clamp(44px,5vw,64px);height:auto;aspect-ratio:120/44;flex:none}
 @keyframes run{to{transform:translateX(-50%)}}
@@ -170,6 +173,7 @@ body{font-size:16px}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <symbol id="cat" viewBox="0 0 120 44"><path fill="currentColor" d="M2 6c18-4 36 1 50 5 3 1 5 1 8 0 14-4 32-9 50-5 6 1 8 3 8 3-2 6-6 22-20 28-12 5-26 2-32-8-1-2-3-3-6-3s-5 1-6 3c-6 10-20 13-32 8C8 31 4 15 2 9c0 0 0-2 0-3Zm10 7c2 9 8 19 20 19 8 0 14-6 14-12 0-6-22-9-30-9-3 0-4 1-4 2Zm96 0c-2 9-8 19-20 19-8 0-14-6-14-12 0-6 22-9 30-9 3 0 4 1 4 2Z"/></symbol>
@@ -208,7 +212,7 @@ body{font-size:16px}
 </div>
 <div class="pic">
 <svg class="orbit" viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden="true">
-<path fill="#B3BFC2" fill-rule="evenodd" d="M10 324a290 302 0 1 0 580 0a290 302 0 1 0-580 0ZM20 327a284 297 0 1 0 568 0a284 297 0 1 0-568 0Z" transform="rotate(-9 300 324)"/>
+<mask id="m1" class="draw" maskUnits="userSpaceOnUse" x="-40" y="-40" width="680" height="720"><ellipse pathLength="1" cx="300" cy="324" rx="288" ry="300" transform="rotate(-9 300 324)"/></mask><g mask="url(#m1)"><path fill="#B3BFC2" fill-rule="evenodd" d="M10 324a290 302 0 1 0 580 0a290 302 0 1 0-580 0ZM20 327a284 297 0 1 0 568 0a284 297 0 1 0-568 0Z" transform="rotate(-9 300 324)"/></g>
 </svg>
 <img src="img/petry-hero.webp" alt="Petra a Petra za pultem optiky v Dlouhé ulici" width="594" height="742">
 <span class="cap">Petra a Petra</span>
@@ -228,9 +232,9 @@ body{font-size:16px}
 
 <section class="band" aria-label="Optika v číslech">
 <div class="wrap nums">
-<div class="num"><b>2001</b><span>rok, kdy jsme v Dlouhé ulici otevřely</span></div>
-<div class="num"><b>500+</b><span>obrub, které si můžete vyzkoušet</span></div>
-<div class="num"><b>2</b><span>poradkyně, které se vám budou opravdu věnovat</span></div>
+<div class="num"><b data-from="1990" data-to="2001">2001</b><span>rok, kdy jsme v Dlouhé ulici otevřely</span></div>
+<div class="num"><b data-from="0" data-to="500" data-suf="+">500+</b><span>obrub, které si můžete vyzkoušet</span></div>
+<div class="num"><b data-from="0" data-to="2">2</b><span>poradkyně, které se vám budou opravdu věnovat</span></div>
 </div>
 </section>
 
@@ -304,7 +308,7 @@ body{font-size:16px}
 <div class="wrap about">
 <div class="big25">
 <svg viewBox="0 0 520 380" role="img" aria-label="25 let v Dlouhé ulici">
-<path fill="#B3BFC2" fill-rule="evenodd" d="M8 192a252 172 0 1 0 504 0a252 172 0 1 0-504 0ZM18 195a246 167 0 1 0 492 0a246 167 0 1 0-492 0Z" transform="rotate(-6 260 192)"/>
+<mask id="m2" class="draw" maskUnits="userSpaceOnUse" x="-40" y="-40" width="600" height="460"><ellipse pathLength="1" cx="262" cy="193" rx="249" ry="170" transform="rotate(-6 262 193) scale(-1 1) translate(-524 0)"/></mask><g mask="url(#m2)"><path fill="#B3BFC2" fill-rule="evenodd" d="M8 192a252 172 0 1 0 504 0a252 172 0 1 0-504 0ZM18 195a246 167 0 1 0 492 0a246 167 0 1 0-492 0Z" transform="rotate(-6 260 192)"/></g>
 <text x="300" y="296" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="280" letter-spacing="-12" fill="#B3BFC2">25</text>
 <g font-family="Poppins,Arial" font-weight="700" font-size="17" fill="#5A6B71" text-anchor="middle"><path d="M44 160h76M44 224h76" stroke="#B3BFC2" stroke-width="2"/><text x="82" y="188">LET V</text><text x="82" y="210">DLOUHÉ</text></g>
 </svg>
@@ -396,6 +400,57 @@ const posts=[
   {img:'ig-petry',date:'14. 4. 2026',text:'Od roku 2001 v Dlouhé ulici. Seznamte se s námi',id:'DXHLQx9AghJ',alt:'Petra a Petra za pultem optiky'}
 ];
 document.getElementById('feed').innerHTML=posts.map(p=>'<li><a href="https://www.instagram.com/optikahrdlickova/p/'+p.id+'/"><img src="img/'+p.img+'.webp" alt="'+p.alt+'" width="560" height="700" loading="lazy"><time>'+p.date+'</time><span>'+p.text+'</span></a></li>').join('');
+}
+{
+/* scroll animations */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target);}}),{threshold:.25});
+document.querySelectorAll('.pic,.big25').forEach(el=>seen.observe(el));
+/* counters */
+const nums=[...document.querySelectorAll('.num b[data-to]')];
+if(!still){
+  const count=el=>{
+    const a=+el.dataset.from,b=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now(),D=1400;
+    const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*e)+(k===1?suf:'');if(k<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  };
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);count(e.target);}}),{threshold:.6});
+  nums.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.textContent=el.dataset.from;io.observe(el);}});
+}
+/* marquee follows the scroll, feed columns drift at different speeds */
+const mq=document.querySelector('.marquee'),tr=mq.querySelector('.track');
+const items=[...document.querySelectorAll('#feed li')];
+let x=0,last=scrollY,vel=0,dir=1,onMq=false,raf=0;
+new IntersectionObserver(es=>{onMq=es[0].isIntersecting;if(onMq)loop();}).observe(mq);
+const loop=()=>{
+  if(raf||still)return;
+  const f=()=>{
+    raf=0;if(!onMq)return;
+    vel*=.92;
+    x-=(.6+Math.abs(vel)*.35)*dir;
+    const half=tr.scrollWidth/2;if(x<-half)x+=half;if(x>0)x-=half;
+    tr.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';
+    raf=requestAnimationFrame(f);
+  };
+  raf=requestAnimationFrame(f);
+};
+const drift=()=>{
+  if(innerWidth<=860){items.forEach(li=>li.style.transform='');return;}
+  const h=innerHeight;
+  items.forEach((li,i)=>{
+    const r=li.getBoundingClientRect();if(r.bottom<0||r.top>h)return;
+    const k=[.05,-.07,.03][i%3];
+    li.style.transform='translate3d(0,'+((r.top+r.height/2-h/2)*k).toFixed(1)+'px,0)';
+  });
+};
+if(!still){
+  addEventListener('scroll',()=>{
+    const d=scrollY-last;last=scrollY;
+    if(d){dir=d>0?1:-1;vel=Math.min(40,Math.abs(d));}
+    requestAnimationFrame(drift);
+  },{passive:true});
+  addEventListener('resize',drift);drift();
+}else{tr.style.flexWrap='wrap';}
 }
 </script>
 </body>
